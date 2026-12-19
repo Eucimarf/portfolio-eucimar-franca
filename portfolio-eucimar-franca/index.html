@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eucimar França — Captação de Recursos & Gestão de Impacto Social</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --petroleo: #0F4C5C;
+      --petroleo-escuro: #0B3B48;
+      --ouro: #D4AF37;
+      --ouro-claro: #E3B23C;
+      --fundo: #F8F9FA;
+      --menta: #E6F0F2;
+      --texto: #1F2933;
+      --muted: #52606D;
+      --borda: #D9E2EC;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--fundo);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+    h1, h2, h3, .brand-font {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.02em;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 59, 72, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .nav-wrap {
+      max-width: 1140px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; color: #fff; }
+    .brand img { height: 42px; width: auto; border-radius: 6px; border: 1px solid rgba(212, 175, 55, 0.5); }
+    .brand span { font-family: 'Cinzel', serif; font-weight: 700; font-size: 0.95rem; color: var(--ouro-claro); }
+    nav { display: flex; gap: 20px; color: #E6F0F2; font-size: 0.9rem; }
+    nav a:hover { color: var(--ouro-claro); }
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--ouro), var(--ouro-claro));
+      color: var(--petroleo-escuro); font-weight: 700; font-size: 0.92rem;
+      padding: 12px 20px; border-radius: 8px; border: none; cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--petroleo-escuro) 0%, var(--petroleo) 100%);
+      color: #fff; padding: 64px 20px;
+      border-bottom: 3px solid var(--ouro);
+    }
+    .hero-grid {
+      max-width: 1140px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 40px; align-items: center;
+    }
+    .eyebrow {
+      color: var(--ouro-claro); font-size: 0.82rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.18; margin-bottom: 16px; }
+    .hero p.sub { font-size: 1.08rem; color: #E6F0F2; margin-bottom: 24px; max-width: 600px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .badge {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(227, 178, 60, 0.55);
+      color: #FFFDF5; padding: 8px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+    }
+    .hero-frame {
+      position: relative; max-width: 390px; margin: 0 auto;
+      border-radius: 210px 210px 24px 24px;
+      padding: 8px;
+      background: linear-gradient(160deg, var(--ouro-claro), rgba(212,175,55,0.25));
+      box-shadow: 0 24px 50px rgba(0,0,0,0.35);
+    }
+    .hero-frame img {
+      width: 100%; height: 440px; object-fit: cover; object-position: top center;
+      border-radius: 202px 202px 18px 18px;
+    }
+
+    /* Sections */
+    section { max-width: 1140px; margin: 0 auto; padding: 64px 20px; }
+    .sec-head { margin-bottom: 32px; }
+    .sec-head .tag { color: var(--petroleo); font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .sec-head h2 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); color: var(--petroleo-escuro); margin-top: 6px; }
+
+    /* Numbers */
+    .stats-strip {
+      max-width: 1140px; margin: -36px auto 0; padding: 0 20px; position: relative; z-index: 10;
+    }
+    .stats-grid {
+      background: #fff; border: 1px solid var(--borda); border-top: 4px solid var(--ouro);
+      border-radius: 14px; padding: 24px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+      box-shadow: 0 12px 30px rgba(11, 59, 72, 0.08);
+    }
+    .stat strong { display: block; font-size: 1.65rem; color: var(--petroleo-escuro); font-family: 'Cinzel', serif; }
+    .stat span { color: var(--muted); font-size: 0.9rem; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; align-items: center; }
+    .about-photo { border-radius: 14px; overflow: hidden; border: 3px solid var(--ouro); }
+    .about-photo img { width: 100%; height: 390px; object-fit: cover; object-position: top center; }
+    .about-card {
+      background: #fff; border: 1px solid var(--borda); border-radius: 14px; padding: 32px;
+    }
+    .about-card p { color: var(--texto); margin-bottom: 14px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .pill { background: var(--menta); color: var(--petroleo-escuro); padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; }
+
+    /* Portfolio */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .filter-btn {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--petroleo);
+      background: #fff; color: var(--petroleo); font-weight: 600; font-size: 0.85rem; cursor: pointer;
+    }
+    .filter-btn.active { background: var(--petroleo); color: var(--ouro-claro); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; }
+    .card {
+      background: #fff; border: 1px solid var(--borda); border-radius: 14px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .card img { width: 100%; height: 210px; object-fit: cover; }
+    .card-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .status {
+      align-self: flex-start; background: var(--menta); color: var(--petroleo-escuro);
+      border: 1px solid rgba(15, 76, 92, 0.25); padding: 4px 10px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700;
+    }
+    .card h3 { font-size: 1.08rem; color: var(--petroleo-escuro); }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+
+    /* Services */
+    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .service-card {
+      background: #fff; border: 1px solid var(--borda); border-left: 5px solid var(--ouro);
+      border-radius: 12px; padding: 24px;
+    }
+    .service-card .num { font-family: 'Cinzel', serif; color: var(--ouro); font-weight: 700; font-size: 1.1rem; }
+    .service-card h3 { color: var(--petroleo-escuro); margin: 4px 0 8px; font-size: 1.1rem; }
+    .service-card p { color: var(--muted); font-size: 0.94rem; }
+
+    /* CTA Final */
+    .cta-box {
+      background: linear-gradient(135deg, var(--petroleo-escuro), var(--petroleo));
+      color: #fff; border-radius: 18px; padding: 48px 32px; text-align: center;
+      border: 2px solid rgba(212, 175, 55, 0.6);
+    }
+    .cta-box h2 { font-size: clamp(1.5rem, 2.8vw, 2.2rem); margin-bottom: 12px; }
+    .cta-box p { color: #E6F0F2; max-width: 640px; margin: 0 auto 24px; }
+    .contact-meta {
+      margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px;
+      font-size: 0.9rem; color: var(--ouro-claro);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid, .services-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      nav { display: none; }
+    }
+    @media (max-width: 520px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#topo">
+        <img src="./assets/logo-ef.png" alt="Logo Eucimar França" />
+        <span>Eucimar França</span>
+      </a>
+      <nav>
+        <a href="#quem-sou">Quem Sou</a>
+        <a href="#portfolio">Projetos</a>
+        <a href="#servicos">Como Funciona</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="btn-gold" id="nav-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </header>
+
+  <section class="hero" id="topo">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Captação de Recursos • Elaboração de Projetos • Gestão de Impacto Social</div>
+        <h1>Transformo a causa da sua associação em projetos aprovados e financiáveis.</h1>
+        <p class="sub">Projetos tecnicamente estruturados para editais públicos e privados, leis de incentivo e gestão de impacto em Sertãozinho/SP e todo o Brasil.</p>
+        <div class="badges">
+          <span class="badge">★ 2º Lugar SP — Sebrae Start (LingoL)</span>
+          <span class="badge">★ Projetos Aprovados em Educação &amp; Fomento (IFSP / WEG)</span>
+        </div>
+        <a class="btn-gold" id="hero-whatsapp" target="_blank" rel="noopener">Agendar Conversa Diagnóstica (WhatsApp)</a>
+      </div>
+      <div class="hero-frame">
+        <img src="./assets/capa-eucimar.jpg" alt="Eucimar França — Foto de Capa" />
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-strip">
+    <div class="stats-grid">
+      <div class="stat"><strong>R$ 30.000</strong><span>Projeto Rumo à Universidade submetido à WEG</span></div>
+      <div class="stat"><strong>2º Lugar SP</strong><span>Startup LingoL no Sebrae Start</span></div>
+      <div class="stat"><strong>5 Computadores</strong><span>Infraestrutura aprovada e captada</span></div>
+      <div class="stat"><strong>+3 Áreas</strong><span>Direito, Filosofia e Letras (IFSP)</span></div>
+    </div>
+  </div>
+
+  <section id="quem-sou">
+    <div class="sec-head">
+      <div class="tag">Credibilidade</div>
+      <h2>Quem Sou</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-photo">
+        <img src="./assets/quem-sou-acao.jpg" alt="Eucimar França em ação no Sebrae" />
+      </div>
+      <div class="about-card">
+        <p>Sou <strong>Eucimar França</strong>, bacharel em Direito, pós-graduada em Filosofia e graduanda em Letras (IFSP Campus Sertãozinho). Uno rigor jurídico, base pedagógica e visão de inovação para estruturar propostas competitivas.</p>
+        <p>Tenho experiência prática em gestão financeira e projetos educacionais na <strong>ONG STEM para Minas</strong>, <strong>PIBID</strong>, <strong>EJA/IFSP</strong>, <strong>Associação Movearte</strong> e atuação jurídica anterior.</p>
+        <div class="pills">
+          <span class="pill">Direito</span>
+          <span class="pill">Filosofia</span>
+          <span class="pill">Letras — IFSP</span>
+          <span class="pill">MROSC / Editais</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="sec-head">
+      <div class="tag">Portfólio &amp; Conquistas</div>
+      <h2>Projetos em Destaque</h2>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="captacao">Captação &amp; Editais</button>
+      <button class="filter-btn" data-filter="inovacao">Inovação &amp; IC</button>
+      <button class="filter-btn" data-filter="educacao">Extensão &amp; Ensino</button>
+    </div>
+    <div class="projects-grid">
+      <article class="card" data-cat="captacao">
+        <img src="./assets/projeto-movearte.jpg" alt="Projeto Rumo à Universidade — Associação Movearte" />
+        <div class="card-body">
+          <span class="status">Submetido à WEG (R$ 30.000)</span>
+          <h3>Rumo à Universidade (Associação Movearte)</h3>
+          <p>Concepção técnica, cronograma, indicadores de impacto e planilha com três cotações locais para preparação educacional de jovens e adultos.</p>
+        </div>
+      </article>
+      <article class="card" data-cat="captacao">
+        <img src="./assets/projeto-computadores.jpg" alt="Infraestrutura Educacional — 5 Computadores" />
+        <div class="card-body">
+          <span class="status">Aprovado e Captado</span>
+          <h3>Infraestrutura Educacional (5 Computadores)</h3>
+          <p>Estruturação e adequação orçamentária aprovadas para ampliação de acesso digital e apoio pedagógico em associação local.</p>
+        </div>
+      </article>
+      <article class="card" data-cat="inovacao">
+        <img src="./assets/lingol-premio.jpg" alt="LingoL — Startup EdTech" />
+        <div class="card-body">
+          <span class="status">2º Lugar SP (Sebrae Start) + IC IFSP</span>
+          <h3>LingoL — Startup EdTech</h3>
+          <p>Plataforma gamificada voltada à aprendizagem de língua portuguesa, reconhecida no Sebrae Start e aprovada em Iniciação Científica no IFSP.</p>
+        </div>
+      </article>
+      <article class="card" data-cat="educacao">
+        <img src="./assets/projeto-ceu-artes.jpg" alt="Minicurso Redescobrindo o Mundo por Meio da Leitura e da Escrita" />
+        <div class="card-body">
+          <span class="status">Extensão IFSP / CEU das Artes (Jan/2027)</span>
+          <h3>Minicurso Redescobrindo o Mundo pela Leitura e Escrita</h3>
+          <p>Plano de ensino, articulação territorial no CEU das Artes em Sertãozinho e organização de inscrições com adequação à LGPD.</p>
+        </div>
+      </article>
+      <article class="card" data-cat="educacao">
+        <img src="./assets/projeto-pibid-eja.jpg" alt="Experiência em Sala e Extensão" />
+        <div class="card-body">
+          <span class="status">Concluído / Em andamento</span>
+          <h3>Experiência em Sala e Extensão (PIBID / EJA / PLA)</h3>
+          <p>Atuação em extensão comunitária, iniciação à docência e ensino de língua adicional com foco em inclusão e leitura crítica.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="sec-head">
+      <div class="tag">Metodologia</div>
+      <h2>Como Funciona o Meu Trabalho</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="num">01</div>
+        <h3>Elaboração "Chave na Mão"</h3>
+        <p>Redação técnica, justificativa, cronograma, indicadores e submissão em editais públicos e privados.</p>
+      </div>
+      <div class="service-card">
+        <div class="num">02</div>
+        <h3>Orçamentos e MROSC</h3>
+        <p>Planilhas com 3 cotações válidas e adequação à Lei nº 13.019/2014 para evitar glosas.</p>
+      </div>
+      <div class="service-card">
+        <div class="num">03</div>
+        <h3>Mapeamento de Editais</h3>
+        <p>ProAC, Lei Rouanet, FIA, Fundo do Idoso, editais municipais de Sertãozinho e fundações privadas.</p>
+      </div>
+      <div class="service-card">
+        <div class="num">04</div>
+        <h3>Coordenação e Prestação de Contas</h3>
+        <p>Acompanhamento mensal, relatórios de impacto e organização documental para a banca.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="cta-box">
+      <h2>Vamos transformar a causa da sua associação em recursos reais?</h2>
+      <p>Agende uma conversa diagnóstica de 15 minutos para mapear editais aderentes e estruturar seu próximo projeto.</p>
+      <a class="btn-gold" id="cta-whatsapp" target="_blank" rel="noopener">Agendar Conversa Diagnóstica (WhatsApp)</a>
+      <div class="contact-meta">
+        <span>Sertãozinho/SP e região (online para todo o Brasil)</span>
+        <span>eucimarizabel@gmail.com</span>
+        <a href="https://www.linkedin.com/in/eucimar-fran%C3%A7a" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Configure o número comercial com DDD 16 (somente dígitos, ex: 5516999999999)
+    const WHATSAPP_PHONE = "5516000000000";
+    const WHATSAPP_MSG = encodeURIComponent("Olá, Eucimar! Vi seu portfólio e gostaria de conversar sobre captação de recursos para a minha associação.");
+    const waUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${WHATSAPP_MSG}`;
+    ["nav-whatsapp", "hero-whatsapp", "cta-whatsapp"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.href = waUrl;
+    });
+
+    const buttons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".card");
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          card.style.display = (filter === "all" || card.dataset.cat === filter) ? "flex" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
