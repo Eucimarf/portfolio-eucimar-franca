@@ -1,367 +1,1283 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Eucimar França — Captação de Recursos & Gestão de Impacto Social</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Eucimar França | Captação de Recursos &amp; Projetos de Impacto Social</title>
+  <meta name="description" content="Portfólio profissional de Eucimar França — Captação de recursos, elaboração técnica de projetos e gestão de impacto social em Sertãozinho/SP e região." />
+  <link rel="icon" type="image/jpeg" href="./assets/logo-ef.jpeg" />
+
+  <!-- Google Fonts: Cinzel, Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            petrol: {
+              deep: '#0B3B48',
+              DEFAULT: '#0F4C5C',
+              light: '#166073',
+            },
+            gold: {
+              DEFAULT: '#D4AF37',
+              bright: '#E3B23C',
+              soft: '#F0D782',
+              dark: '#B59128',
+            },
+            editorial: {
+              bg: '#F8F9FA',
+              mint: '#E6F0F2',
+              text: '#2B2D42',
+              slate: '#4A5568',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
     :root {
-      --petroleo: #0F4C5C;
-      --petroleo-escuro: #0B3B48;
-      --ouro: #D4AF37;
-      --ouro-claro: #E3B23C;
-      --fundo: #F8F9FA;
-      --menta: #E6F0F2;
-      --texto: #1F2933;
-      --muted: #52606D;
-      --borda: #D9E2EC;
+      --petrol-deep: #0B3B48;
+      --petrol: #0F4C5C;
+      --gold: #D4AF37;
+      --gold-bright: #E3B23C;
+      --bg-light: #F8F9FA;
+      --mint: #E6F0F2;
+      --text-main: #2B2D42;
+      --text-muted: #4A5568;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+
     body {
-      font-family: 'Inter', sans-serif;
-      background: var(--fundo);
-      color: var(--texto);
-      line-height: 1.6;
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-    h1, h2, h3, .brand-font {
-      font-family: 'Cinzel', serif;
-      letter-spacing: 0.02em;
-    }
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
 
-    /* Header */
-    header {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(11, 59, 72, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+    /* Gradiente sutil de azul-petróleo (Hero, Portfólio, Rodapé) */
+    .bg-petrol-gradient {
+      background: radial-gradient(circle at 80% 20%, rgba(22, 96, 115, 0.55) 0%, rgba(15, 76, 92, 0.92) 45%, #0B3B48 100%);
     }
-    .nav-wrap {
-      max-width: 1140px; margin: 0 auto; padding: 14px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+
+    /* Textura sutil editorial */
+    .grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(212, 175, 55, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; color: #fff; }
-    .brand img { height: 42px; width: auto; border-radius: 6px; border: 1px solid rgba(212, 175, 55, 0.5); }
-    .brand span { font-family: 'Cinzel', serif; font-weight: 700; font-size: 0.95rem; color: var(--ouro-claro); }
-    nav { display: flex; gap: 20px; color: #E6F0F2; font-size: 0.9rem; }
-    nav a:hover { color: var(--ouro-claro); }
+
+    /* Botão em ouro metálico */
     .btn-gold {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: linear-gradient(135deg, var(--ouro), var(--ouro-claro));
-      color: var(--petroleo-escuro); font-weight: 700; font-size: 0.92rem;
-      padding: 12px 20px; border-radius: 8px; border: none; cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      background: linear-gradient(135deg, #E3B23C 0%, #D4AF37 60%, #C59B27 100%);
+      color: #0B3B48;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
-    .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, var(--petroleo-escuro) 0%, var(--petroleo) 100%);
-      color: #fff; padding: 64px 20px;
-      border-bottom: 3px solid var(--ouro);
-    }
-    .hero-grid {
-      max-width: 1140px; margin: 0 auto;
-      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 40px; align-items: center;
-    }
-    .eyebrow {
-      color: var(--ouro-claro); font-size: 0.82rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px;
-    }
-    .hero h1 { font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.18; margin-bottom: 16px; }
-    .hero p.sub { font-size: 1.08rem; color: #E6F0F2; margin-bottom: 24px; max-width: 600px; }
-    .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
-    .badge {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(227, 178, 60, 0.55);
-      color: #FFFDF5; padding: 8px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
-    }
-    .hero-frame {
-      position: relative; max-width: 390px; margin: 0 auto;
-      border-radius: 210px 210px 24px 24px;
-      padding: 8px;
-      background: linear-gradient(160deg, var(--ouro-claro), rgba(212,175,55,0.25));
-      box-shadow: 0 24px 50px rgba(0,0,0,0.35);
-    }
-    .hero-frame img {
-      width: 100%; height: 440px; object-fit: cover; object-position: top center;
-      border-radius: 202px 202px 18px 18px;
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -8px rgba(212, 175, 55, 0.45);
     }
 
-    /* Sections */
-    section { max-width: 1140px; margin: 0 auto; padding: 64px 20px; }
-    .sec-head { margin-bottom: 32px; }
-    .sec-head .tag { color: var(--petroleo); font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; }
-    .sec-head h2 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); color: var(--petroleo-escuro); margin-top: 6px; }
-
-    /* Numbers */
-    .stats-strip {
-      max-width: 1140px; margin: -36px auto 0; padding: 0 20px; position: relative; z-index: 10;
+    /* Animação sutil ao rolar */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .stats-grid {
-      background: #fff; border: 1px solid var(--borda); border-top: 4px solid var(--ouro);
-      border-radius: 14px; padding: 24px;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
-      box-shadow: 0 12px 30px rgba(11, 59, 72, 0.08);
-    }
-    .stat strong { display: block; font-size: 1.65rem; color: var(--petroleo-escuro); font-family: 'Cinzel', serif; }
-    .stat span { color: var(--muted); font-size: 0.9rem; }
-
-    /* About */
-    .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; align-items: center; }
-    .about-photo { border-radius: 14px; overflow: hidden; border: 3px solid var(--ouro); }
-    .about-photo img { width: 100%; height: 390px; object-fit: cover; object-position: top center; }
-    .about-card {
-      background: #fff; border: 1px solid var(--borda); border-radius: 14px; padding: 32px;
-    }
-    .about-card p { color: var(--texto); margin-bottom: 14px; }
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .pill { background: var(--menta); color: var(--petroleo-escuro); padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; }
-
-    /* Portfolio */
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-    .filter-btn {
-      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--petroleo);
-      background: #fff; color: var(--petroleo); font-weight: 600; font-size: 0.85rem; cursor: pointer;
-    }
-    .filter-btn.active { background: var(--petroleo); color: var(--ouro-claro); }
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; }
-    .card {
-      background: #fff; border: 1px solid var(--borda); border-radius: 14px; overflow: hidden;
-      display: flex; flex-direction: column;
-    }
-    .card img { width: 100%; height: 210px; object-fit: cover; }
-    .card-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-    .status {
-      align-self: flex-start; background: var(--menta); color: var(--petroleo-escuro);
-      border: 1px solid rgba(15, 76, 92, 0.25); padding: 4px 10px; border-radius: 999px;
-      font-size: 0.78rem; font-weight: 700;
-    }
-    .card h3 { font-size: 1.08rem; color: var(--petroleo-escuro); }
-    .card p { font-size: 0.92rem; color: var(--muted); }
-
-    /* Services */
-    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .service-card {
-      background: #fff; border: 1px solid var(--borda); border-left: 5px solid var(--ouro);
-      border-radius: 12px; padding: 24px;
-    }
-    .service-card .num { font-family: 'Cinzel', serif; color: var(--ouro); font-weight: 700; font-size: 1.1rem; }
-    .service-card h3 { color: var(--petroleo-escuro); margin: 4px 0 8px; font-size: 1.1rem; }
-    .service-card p { color: var(--muted); font-size: 0.94rem; }
-
-    /* CTA Final */
-    .cta-box {
-      background: linear-gradient(135deg, var(--petroleo-escuro), var(--petroleo));
-      color: #fff; border-radius: 18px; padding: 48px 32px; text-align: center;
-      border: 2px solid rgba(212, 175, 55, 0.6);
-    }
-    .cta-box h2 { font-size: clamp(1.5rem, 2.8vw, 2.2rem); margin-bottom: 12px; }
-    .cta-box p { color: #E6F0F2; max-width: 640px; margin: 0 auto 24px; }
-    .contact-meta {
-      margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px;
-      font-size: 0.9rem; color: var(--ouro-claro);
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    @media (max-width: 900px) {
-      .hero-grid, .about-grid, .services-grid { grid-template-columns: 1fr; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      nav { display: none; }
+    /* Header sticky ao rolar */
+    .header-scrolled {
+      background-color: rgba(11, 59, 72, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 6px 24px -10px rgba(0, 0, 0, 0.35);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
     }
-    @media (max-width: 520px) {
-      .stats-grid { grid-template-columns: 1fr; }
+
+    /* Scrollbar refinada para a gaveta */
+    .drawer-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .drawer-scroll::-webkit-scrollbar-thumb {
+      background-color: rgba(15, 76, 92, 0.25);
+      border-radius: 999px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
     }
   </style>
 </head>
-<body>
-  <header>
-    <div class="nav-wrap">
-      <a class="brand" href="#topo">
-        <img src="./assets/logo-ef.png" alt="Logo Eucimar França" />
-        <span>Eucimar França</span>
+<body class="selection:bg-gold/30 selection:text-petrol-deep overflow-x-hidden">
+
+  <!-- ==========================================
+       HEADER FIXO (STICKY)
+       ========================================== -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 border-b border-gold/15 bg-petrol-deep/90 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Logo: Monograma entrelaçado eF em Ouro Metálico -->
+      <a href="#topo" class="flex items-center gap-3 shrink-0 group" aria-label="Eucimar França — Voltar ao topo">
+        <div id="header-logo-container" class="w-11 h-11 flex items-center justify-center shrink-0">
+          <!-- Monograma SVG inline fiel ao logotipo oficial eF -->
+          <svg class="logo-svg w-11 h-11" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monograma eF Eucimar França">
+            <defs>
+              <linearGradient id="goldGradHeader" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F2DC88"/>
+                <stop offset="50%" stop-color="#D4AF37"/>
+                <stop offset="100%" stop-color="#B08A24"/>
+              </linearGradient>
+            </defs>
+            <!-- Haste vertical e barra superior do F -->
+            <path d="M31 12H49V17.5H35.8V50H30.2V12H31Z" fill="url(#goldGradHeader)"/>
+            <!-- Barra central direita do F -->
+            <path d="M39.5 31.5H46.5V36.8H39.5V31.5Z" fill="url(#goldGradHeader)"/>
+            <!-- Anel circular do 'e' entrelaçado com leve contorno do fundo para efeito de sobreposição -->
+            <path d="M39.2 33.8C39.2 26.2 33.1 20.1 25.5 20.1C17.9 20.1 11.8 26.2 11.8 33.8C11.8 41.4 17.9 47.5 25.5 47.5C29.7 47.5 33.4 45.6 35.9 42.6" stroke="#0B3B48" stroke-width="8.5" stroke-linecap="round"/>
+            <path d="M39.2 33.8C39.2 26.2 33.1 20.1 25.5 20.1C17.9 20.1 11.8 26.2 11.8 33.8C11.8 41.4 17.9 47.5 25.5 47.5C29.7 47.5 33.4 45.6 35.9 42.6" stroke="url(#goldGradHeader)" stroke-width="5.2" stroke-linecap="round"/>
+            <!-- Barra horizontal do 'e' -->
+            <rect x="13.5" y="31.3" width="14.5" height="5" fill="url(#goldGradHeader)"/>
+            <!-- Corte sutil na haste direita do 'e' -->
+            <rect x="33.5" y="31.3" width="6.5" height="5" fill="url(#goldGradHeader)"/>
+          </svg>
+          <img class="logo-custom hidden w-auto h-11 max-w-[160px] object-contain" alt="Logo Eucimar França" />
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="font-cinzel text-sm sm:text-base font-semibold tracking-[0.2em] text-gold whitespace-nowrap">
+            EUCIMAR FRANÇA
+          </span>
+          <span class="text-[10px] font-medium tracking-[0.16em] uppercase text-white/70 mt-1">
+            Projetos &amp; Impacto
+          </span>
+        </div>
       </a>
-      <nav>
-        <a href="#quem-sou">Quem Sou</a>
-        <a href="#portfolio">Projetos</a>
-        <a href="#servicos">Como Funciona</a>
-        <a href="#contato">Contato</a>
+
+      <!-- Navegação Desktop -->
+      <nav class="hidden lg:flex items-center gap-7" aria-label="Navegação principal">
+        <a href="#numeros" class="text-sm font-medium text-white/80 hover:text-gold transition-colors">Números</a>
+        <a href="#quem-sou" class="text-sm font-medium text-white/80 hover:text-gold transition-colors">Quem Sou</a>
+        <a href="#projetos" class="text-sm font-medium text-white/80 hover:text-gold transition-colors">Projetos</a>
+        <a href="#servicos" class="text-sm font-medium text-white/80 hover:text-gold transition-colors">Serviços</a>
+        <a href="#contato" class="text-sm font-medium text-white/80 hover:text-gold transition-colors">Contato</a>
       </nav>
-      <a class="btn-gold" id="nav-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+
+      <!-- CTA Compacto + Menu Mobile -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          type="button"
+          onclick="handleWhatsAppClick(event)"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg btn-gold text-xs font-bold tracking-wide cursor-pointer"
+        >
+          Agendar Diagnóstico
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="lg:hidden p-2.5 rounded-lg border border-gold/40 bg-petrol text-gold hover:bg-petrol-light transition-colors"
+          aria-label="Abrir menu de navegação"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-petrol-deep border-b border-gold/25 shadow-xl">
+      <nav class="px-4 py-4 flex flex-col gap-1" aria-label="Navegação mobile">
+        <a href="#numeros" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-white/90 hover:bg-petrol">Números</a>
+        <a href="#quem-sou" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-white/90 hover:bg-petrol">Quem Sou</a>
+        <a href="#projetos" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-white/90 hover:bg-petrol">Projetos</a>
+        <a href="#servicos" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-white/90 hover:bg-petrol">Serviços</a>
+        <a href="#contato" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-white/90 hover:bg-petrol">Contato</a>
+        <button
+          type="button"
+          onclick="handleWhatsAppClick(event); closeMobileMenu();"
+          class="mt-2 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg btn-gold text-sm font-bold"
+        >
+          Agendar Conversa Diagnóstica (WhatsApp)
+        </button>
+      </nav>
     </div>
   </header>
 
-  <section class="hero" id="topo">
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow">Captação de Recursos • Elaboração de Projetos • Gestão de Impacto Social</div>
-        <h1>Transformo a causa da sua associação em projetos aprovados e financiáveis.</h1>
-        <p class="sub">Projetos tecnicamente estruturados para editais públicos e privados, leis de incentivo e gestão de impacto em Sertãozinho/SP e todo o Brasil.</p>
-        <div class="badges">
-          <span class="badge">★ 2º Lugar SP — Sebrae Start (LingoL)</span>
-          <span class="badge">★ Projetos Aprovados em Educação &amp; Fomento (IFSP / WEG)</span>
+  <main id="topo" class="pt-20">
+
+    <!-- ==========================================
+         SEÇÃO 1 — CAPA (HERO)
+         ========================================== -->
+    <section class="relative bg-petrol-gradient text-white overflow-hidden py-14 sm:py-20 lg:py-24">
+      <div class="pointer-events-none absolute inset-0 grid-pattern opacity-40"></div>
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full opacity-20" style="background: radial-gradient(circle, #D4AF37 0%, transparent 70%);"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Coluna de Texto -->
+          <div class="lg:col-span-7 reveal visible">
+            <p class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-gold-bright mb-4">
+              <span class="w-6 h-[1.5px] bg-gold"></span>
+              Captação de Recursos • Elaboração de Projetos • Gestão de Impacto Social
+            </p>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.08]">
+              Eucimar França
+            </h1>
+
+            <p class="mt-4 text-base sm:text-lg lg:text-xl text-white/90 font-medium leading-relaxed max-w-2xl">
+              Transformo a causa da sua associação em projetos tecnicamente estruturados, <span class="text-gold-bright font-semibold">aprovados e financiáveis</span> em editais públicos e privados.
+            </p>
+
+            <!-- Selos de Autoridade (Borda Dourada) -->
+            <div class="mt-7 flex flex-wrap gap-3">
+              <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-petrol/70 border border-gold/55 text-xs sm:text-sm font-medium text-white shadow-sm">
+                <svg class="w-4 h-4 text-gold-bright shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                </svg>
+                <span><strong class="text-gold-bright">2º Lugar SP</strong> — Sebrae Start (LingoL)</span>
+              </div>
+              <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-petrol/70 border border-gold/55 text-xs sm:text-sm font-medium text-white shadow-sm">
+                <svg class="w-4 h-4 text-gold-bright shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span>Projetos Aprovados em Educação &amp; Fomento <strong class="text-gold-bright">(IFSP / WEG)</strong></span>
+              </div>
+            </div>
+
+            <!-- CTAs -->
+            <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+              <button
+                type="button"
+                onclick="handleWhatsAppClick(event)"
+                class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl btn-gold text-sm sm:text-base font-bold cursor-pointer"
+              >
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 005.82 1.48h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.4zm-8.46 18.34h-.01a9.9 9.9 0 01-5.05-1.38l-.36-.22-3.7.97.99-3.6-.24-.37a9.88 9.88 0 01-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.46-4.44 9.86-9.91 9.86zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+                </svg>
+                Agendar Conversa Diagnóstica (WhatsApp)
+              </button>
+
+              <a
+                href="#projetos"
+                class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white/10 text-white border border-gold/40 text-sm sm:text-base font-semibold hover:bg-white/15 transition-all"
+              >
+                Ver Projetos
+                <svg class="w-4 h-4 text-gold-bright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Coluna da Foto Profissional em Moldura de Arco com Borda Dourada -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end reveal visible">
+            <div class="relative w-full max-w-[330px] sm:max-w-[360px]">
+              <!-- Arco dourado decorativo deslocado -->
+              <div class="absolute inset-0 translate-x-3 translate-y-3 rounded-t-full rounded-b-2xl border border-gold/60 pointer-events-none"></div>
+
+              <!-- Moldura principal em arco -->
+              <div class="relative rounded-t-full rounded-b-2xl overflow-hidden bg-petrol-deep aspect-[4/5] shadow-2xl border-2 border-gold/80">
+                <img
+                  id="img-hero"
+                  src="./assets/foto-eucimar-capa.jpeg"
+                  class="w-full h-full object-cover object-top"
+                  alt="Foto profissional de Eucimar França com blazer bege e sorriso acolhedor"
+                  onerror="this.classList.add('hidden'); document.getElementById('placeholder-hero').classList.remove('hidden'); document.getElementById('swap-hero-btn').classList.add('hidden');"
+                />
+
+                <div id="placeholder-hero" class="hidden w-full h-full grid-pattern flex flex-col items-center justify-center text-center p-8 text-white/90">
+                  <p class="font-serif text-xl mt-2 text-white">Foto da Capa</p>
+                  <p class="text-xs text-white/70 mt-2 max-w-[200px] leading-relaxed">
+                    (blazer ou roupa neutra, boa iluminação e sorriso confiante)
+                  </p>
+                  <button
+                    type="button"
+                    onclick="openDrawerAndFocus('upload-hero')"
+                    class="edit-only-trigger mt-6 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-gold/60 text-[11px] font-semibold text-gold-bright hover:bg-gold hover:text-petrol-deep transition-colors cursor-pointer"
+                  >
+                    + Inserir foto
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="openDrawerAndFocus('upload-hero')"
+                  class="edit-only-trigger absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-petrol-deep/90 text-gold-bright text-[11px] font-semibold backdrop-blur border border-gold/50 cursor-pointer"
+                  id="swap-hero-btn"
+                >
+                  Trocar foto
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
-        <a class="btn-gold" id="hero-whatsapp" target="_blank" rel="noopener">Agendar Conversa Diagnóstica (WhatsApp)</a>
       </div>
-      <div class="hero-frame">
-        <img src="./assets/capa-eucimar.jpg" alt="Eucimar França — Foto de Capa" />
+    </section>
+
+    <!-- ==========================================
+         SEÇÃO 2 — NÚMEROS DE DESTAQUE
+         ========================================== -->
+    <section id="numeros" class="relative z-10 -mt-6 sm:-mt-8 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto bg-white rounded-2xl shadow-xl border border-gold/35 py-8 px-6 sm:px-10">
+        <p class="text-center font-cinzel text-xs sm:text-sm font-semibold tracking-[0.2em] text-petrol-deep uppercase mb-6">
+          Números de Destaque
+        </p>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-6 gap-x-6 lg:divide-x lg:divide-petrol/15">
+          <div class="reveal text-center lg:px-4">
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-dark tracking-tight">R$ 30.000</p>
+            <p class="mt-1.5 text-xs sm:text-sm text-editorial-slate leading-snug">Projeto <em>Rumo à Universidade</em> submetido à WEG</p>
+          </div>
+          <div class="reveal text-center lg:px-4">
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-dark tracking-tight">2º Lugar SP</p>
+            <p class="mt-1.5 text-xs sm:text-sm text-editorial-slate leading-snug">Startup <em>LingoL</em> no Sebrae Start</p>
+          </div>
+          <div class="reveal text-center lg:px-4">
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-dark tracking-tight">5 Computadores</p>
+            <p class="mt-1.5 text-xs sm:text-sm text-editorial-slate leading-snug">Projeto de infraestrutura aprovado e captado</p>
+          </div>
+          <div class="reveal text-center lg:px-4">
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-dark tracking-tight">+3 Áreas</p>
+            <p class="mt-1.5 text-xs sm:text-sm text-editorial-slate leading-snug">Direito, Filosofia e Letras (IFSP)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SEÇÃO 3 — QUEM SOU (CREDIBILIDADE)
+         ========================================== -->
+    <section id="quem-sou" class="py-16 sm:py-24 bg-editorial-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <!-- Coluna Esquerda: Foto em Ação -->
+          <div class="lg:col-span-5 reveal">
+            <figure class="relative">
+              <div class="rounded-2xl overflow-hidden bg-editorial-mint border border-gold/40 aspect-[4/3] shadow-md relative">
+                <img
+                  id="img-action"
+                  src="./assets/foto-eucimar-acao.jpg"
+                  class="w-full h-full object-cover object-top"
+                  alt="Eucimar França segurando o troféu do Sebrae Spark em frente ao painel do SEBRAE"
+                  onerror="this.classList.add('hidden'); document.getElementById('placeholder-action').classList.remove('hidden'); document.getElementById('swap-action-btn').classList.add('hidden');"
+                />
+
+                <div id="placeholder-action" class="hidden w-full h-full flex flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-editorial-mint to-white">
+                  <p class="font-serif text-lg font-semibold text-petrol-deep">Foto em Ação</p>
+                  <p class="text-xs text-editorial-slate mt-1.5 max-w-xs leading-relaxed">
+                    Dando aula, apresentando em evento, no IFSP ou em reunião de projeto.
+                  </p>
+                  <button
+                    type="button"
+                    onclick="openDrawerAndFocus('upload-action')"
+                    class="edit-only-trigger mt-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-petrol/25 text-[11px] font-semibold text-petrol-deep hover:bg-petrol-deep hover:text-white transition-colors cursor-pointer"
+                  >
+                    + Carregar foto em ação
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="openDrawerAndFocus('upload-action')"
+                  class="edit-only-trigger absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-petrol-deep/90 text-gold-bright text-[11px] font-semibold backdrop-blur border border-gold/50 cursor-pointer"
+                  id="swap-action-btn"
+                >
+                  Trocar foto
+                </button>
+              </div>
+              <figcaption class="mt-3 flex items-center gap-2 text-xs text-editorial-slate">
+                <span class="w-4 h-[1.5px] bg-gold"></span>
+                Sertãozinho/SP — Educação, Terceiro Setor e Inovação.
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Coluna Direita: Texto Executivo -->
+          <div class="lg:col-span-7 reveal">
+            <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark mb-2">
+              Quem Sou
+            </p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-petrol-deep leading-tight">
+              Eucimar França • Estrategista de Projetos
+            </h2>
+
+            <div class="mt-5 p-6 rounded-2xl bg-white border border-petrol/10 shadow-sm space-y-4 text-sm sm:text-base text-editorial-slate leading-relaxed">
+              <p>
+                <strong class="text-petrol-deep">Bacharel em Direito</strong>, <strong class="text-petrol-deep">Pós-graduada em Filosofia</strong> e graduanda em <strong class="text-petrol-deep">Letras (IFSP Campus Sertãozinho)</strong>. Uno rigor jurídico, base pedagógica e visão de inovação para o Terceiro Setor.
+              </p>
+              <p>
+                Experiência prática em gestão financeira e projetos educacionais na <strong class="text-editorial-text">ONG STEM para Minas</strong>, <strong class="text-editorial-text">PIBID</strong>, <strong class="text-editorial-text">EJA/IFSP</strong>, <strong class="text-editorial-text">Associação Movearte</strong> e como <strong class="text-editorial-text">ex-Assessora Jurídica</strong>.
+              </p>
+
+              <!-- Tags Discretas -->
+              <div class="pt-2 flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-md bg-editorial-mint text-petrol-deep text-xs font-semibold border border-petrol/15">Bacharel em Direito</span>
+                <span class="px-3 py-1.5 rounded-md bg-editorial-mint text-petrol-deep text-xs font-semibold border border-petrol/15">Pós em Filosofia</span>
+                <span class="px-3 py-1.5 rounded-md bg-editorial-mint text-petrol-deep text-xs font-semibold border border-petrol/15">Letras — IFSP</span>
+                <span class="px-3 py-1.5 rounded-md bg-editorial-mint text-petrol-deep text-xs font-semibold border border-petrol/15">Terceiro Setor</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SEÇÃO 4 — PORTFÓLIO DE PROJETOS & CONQUISTAS
+         ========================================== -->
+    <section id="projetos" class="py-16 sm:py-24 bg-petrol-gradient text-white relative overflow-hidden">
+      <div class="pointer-events-none absolute inset-0 grid-pattern opacity-30"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div class="max-w-2xl">
+            <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-gold-bright mb-2">
+              Casos &amp; Resultados
+            </p>
+            <h2 class="font-cinzel text-2xl sm:text-3xl lg:text-4xl font-semibold text-white tracking-wide">
+              Portfólio de Projetos &amp; Conquistas
+            </h2>
+          </div>
+
+          <!-- Filtros -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar projetos">
+            <button type="button" data-filter="todos" class="filter-tab active px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer bg-gold text-petrol-deep">
+              Todos (5)
+            </button>
+            <button type="button" data-filter="captacao" class="filter-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white/10 text-white border border-gold/30 hover:border-gold">
+              Captação
+            </button>
+            <button type="button" data-filter="inovacao" class="filter-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white/10 text-white border border-gold/30 hover:border-gold">
+              Inovação
+            </button>
+            <button type="button" data-filter="extensao" class="filter-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white/10 text-white border border-gold/30 hover:border-gold">
+              Extensão
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid de Cards -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Renderizado via JS -->
+        </div>
+
+        <!-- Nota LGPD -->
+        <div class="mt-8 p-4 rounded-xl bg-petrol-deep/70 border border-gold/30 flex items-start gap-3 reveal">
+          <svg class="w-5 h-5 text-gold-bright shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          <p class="text-xs text-white/80 leading-relaxed">
+            <strong class="text-gold-bright">Nota ética &amp; LGPD:</strong> Caso algum projeto inclua fotos de crianças/jovens, certifique-se de que a associação possui autorização formal de uso de imagem. Caso contrário, utilize fotos de costas, mãos em atividade, materiais ou espaço físico.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SEÇÃO 5 — COMO FUNCIONA O MEU TRABALHO (SERVIÇOS)
+         ========================================== -->
+    <section id="servicos" class="py-16 sm:py-24 bg-editorial-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark mb-2">
+            Metodologia &amp; Entregas
+          </p>
+          <h2 class="font-cinzel text-2xl sm:text-3xl lg:text-4xl font-semibold text-petrol-deep tracking-wide">
+            Como Funciona o Meu Trabalho
+          </h2>
+        </div>
+
+        <!-- Grid 4 Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="reveal bg-white rounded-2xl p-6 border border-petrol/10 border-t-4 border-t-gold shadow-sm hover:shadow-md transition-shadow">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-gold text-petrol-deep font-bold text-xs mb-4">01.</span>
+            <h3 class="font-serif text-lg font-bold text-petrol-deep">Elaboração “Chave na Mão”</h3>
+            <p class="mt-2 text-xs sm:text-sm text-editorial-slate leading-relaxed">
+              Redação técnica, justificativa, cronograma, indicadores e submissão em plataformas de editais públicos e privados.
+            </p>
+          </div>
+
+          <div class="reveal bg-white rounded-2xl p-6 border border-petrol/10 border-t-4 border-t-gold shadow-sm hover:shadow-md transition-shadow">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-gold text-petrol-deep font-bold text-xs mb-4">02.</span>
+            <h3 class="font-serif text-lg font-bold text-petrol-deep">Orçamentos e MROSC</h3>
+            <p class="mt-2 text-xs sm:text-sm text-editorial-slate leading-relaxed">
+              Planilhas com 3 cotações válidas e adequação jurídica à Lei nº 13.019/2014 (Marco Regulatório das OSCs).
+            </p>
+          </div>
+
+          <div class="reveal bg-white rounded-2xl p-6 border border-petrol/10 border-t-4 border-t-gold shadow-sm hover:shadow-md transition-shadow">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-gold text-petrol-deep font-bold text-xs mb-4">03.</span>
+            <h3 class="font-serif text-lg font-bold text-petrol-deep">Mapeamento de Editais</h3>
+            <p class="mt-2 text-xs sm:text-sm text-editorial-slate leading-relaxed">
+              ProAC, Lei Rouanet, FIA, Fundo do Idoso, editais municipais como o 001/2026 de Sertãozinho e fundações privadas.
+            </p>
+          </div>
+
+          <div class="reveal bg-white rounded-2xl p-6 border border-petrol/10 border-t-4 border-t-gold shadow-sm hover:shadow-md transition-shadow">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-gold text-petrol-deep font-bold text-xs mb-4">04.</span>
+            <h3 class="font-serif text-lg font-bold text-petrol-deep">Coordenação e Prestação de Contas</h3>
+            <p class="mt-2 text-xs sm:text-sm text-editorial-slate leading-relaxed">
+              Acompanhamento mensal, relatórios de impacto e organização documental para aprovação sem glosas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SEÇÃO 6 — CHAMADA FINAL E CONTATOS
+         ========================================== -->
+    <section id="contato" class="bg-petrol-gradient text-white py-16 sm:py-20 border-t-2 border-gold/50">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+        <div class="rounded-2xl bg-petrol-deep/75 border border-gold/45 p-8 sm:p-12 shadow-2xl">
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white leading-tight">
+            Vamos transformar a causa da sua associação em recursos reais?
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-white/80">
+            Agende uma conversa diagnóstica de 15 minutos sem compromisso.
+          </p>
+
+          <button
+            type="button"
+            onclick="handleWhatsAppClick(event)"
+            class="mt-8 inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl btn-gold text-sm sm:text-base font-bold cursor-pointer"
+          >
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 005.82 1.48h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.4zm-8.46 18.34h-.01a9.9 9.9 0 01-5.05-1.38l-.36-.22-3.7.97.99-3.6-.24-.37a9.88 9.88 0 01-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.46-4.44 9.86-9.91 9.86zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+            Agendar Conversa Diagnóstica via WhatsApp
+          </button>
+
+          <!-- Informações de Contato -->
+          <div class="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-white/85">
+            <span>WhatsApp: <strong id="display-whatsapp" class="text-gold-bright">(16) configurar no painel</strong></span>
+            <span class="hidden sm:inline text-gold/50">•</span>
+            <a href="mailto:eucimarizabel@gmail.com" class="hover:text-gold-bright transition-colors">
+              E-mail: <strong>eucimarizabel@gmail.com</strong>
+            </a>
+            <span class="hidden sm:inline text-gold/50">•</span>
+            <a href="https://www.linkedin.com/in/eucimar-fran%C3%A7a" target="_blank" rel="noopener noreferrer" class="hover:text-gold-bright transition-colors">
+              LinkedIn: <strong>linkedin.com/in/eucimar-frança</strong>
+            </a>
+          </div>
+          <p class="mt-3 text-xs text-white/65">
+            Sertãozinho/SP e região • Atendimento presencial na região e online para todo o Brasil
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       RODAPÉ EXECUTIVO
+       ========================================== -->
+  <footer class="bg-[#082B35] text-white/75 border-t border-gold/25 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M31 12H49V17.5H35.8V50H30.2V12H31Z" fill="#D4AF37"/>
+          <path d="M39.5 31.5H46.5V36.8H39.5V31.5Z" fill="#D4AF37"/>
+          <path d="M39.2 33.8C39.2 26.2 33.1 20.1 25.5 20.1C17.9 20.1 11.8 26.2 11.8 33.8C11.8 41.4 17.9 47.5 25.5 47.5C29.7 47.5 33.4 45.6 35.9 42.6" stroke="#082B35" stroke-width="8.5" stroke-linecap="round"/>
+          <path d="M39.2 33.8C39.2 26.2 33.1 20.1 25.5 20.1C17.9 20.1 11.8 26.2 11.8 33.8C11.8 41.4 17.9 47.5 25.5 47.5C29.7 47.5 33.4 45.6 35.9 42.6" stroke="#D4AF37" stroke-width="5.2" stroke-linecap="round"/>
+          <rect x="13.5" y="31.3" width="14.5" height="5" fill="#D4AF37"/>
+          <rect x="33.5" y="31.3" width="6.5" height="5" fill="#D4AF37"/>
+        </svg>
+        <div class="text-xs leading-snug">
+          <p class="font-cinzel font-semibold text-gold tracking-wider">EUCIMAR FRANÇA</p>
+          <p class="text-white/55">© 2026 Captação de Recursos &amp; Projetos de Impacto Social.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 text-xs">
+        <button type="button" onclick="restoreCustomizerButton()" id="footer-edit-hint" class="hidden text-white/45 hover:text-gold transition-colors cursor-pointer">
+          Reativar edição
+        </button>
+        <a href="#topo" class="inline-flex items-center gap-1.5 text-white/75 hover:text-gold transition-colors">
+          Voltar ao topo
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+          </svg>
+        </a>
       </div>
     </div>
-  </section>
+  </footer>
 
-  <div class="stats-strip">
-    <div class="stats-grid">
-      <div class="stat"><strong>R$ 30.000</strong><span>Projeto Rumo à Universidade submetido à WEG</span></div>
-      <div class="stat"><strong>2º Lugar SP</strong><span>Startup LingoL no Sebrae Start</span></div>
-      <div class="stat"><strong>5 Computadores</strong><span>Infraestrutura aprovada e captada</span></div>
-      <div class="stat"><strong>+3 Áreas</strong><span>Direito, Filosofia e Letras (IFSP)</span></div>
+  <!-- ==========================================
+       BOTÃO FLUTUANTE WHATSAPP
+       ========================================== -->
+  <button
+    type="button"
+    onclick="handleWhatsAppClick(event)"
+    class="fixed bottom-5 right-5 z-30 w-14 h-14 rounded-full bg-[#25D366] text-white shadow-xl flex items-center justify-center hover:scale-105 transition-transform cursor-pointer"
+    aria-label="Conversar no WhatsApp"
+    title="Conversar no WhatsApp"
+  >
+    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 005.82 1.48h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.4zm-8.46 18.34h-.01a9.9 9.9 0 01-5.05-1.38l-.36-.22-3.7.97.99-3.6-.24-.37a9.88 9.88 0 01-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.46-4.44 9.86-9.91 9.86zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+  </button>
+
+  <!-- ==========================================
+       BOTÃO "PERSONALIZAR PÁGINA"
+       ========================================== -->
+  <button
+    id="customizer-fab"
+    type="button"
+    onclick="toggleDrawer(true)"
+    class="fixed bottom-5 left-5 z-30 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-petrol-deep text-white text-xs font-semibold shadow-xl border border-gold/60 hover:bg-petrol transition-all cursor-pointer"
+    aria-label="Abrir painel de personalização da página"
+  >
+    <svg class="w-4 h-4 text-gold-bright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+    </svg>
+    Personalizar página
+  </button>
+
+  <!-- ==========================================
+       GAVETA LATERAL DE PERSONALIZAÇÃO
+       ========================================== -->
+  <div id="drawer-backdrop" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs" onclick="toggleDrawer(false)"></div>
+  <aside
+    id="customizer-drawer"
+    class="fixed top-0 left-0 bottom-0 z-50 w-full max-w-sm bg-white shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col"
+    aria-label="Painel de personalização"
+  >
+    <div class="px-5 py-4 border-b border-gold/30 flex items-center justify-between bg-petrol-deep text-white">
+      <div>
+        <h3 class="font-serif text-lg font-bold text-gold-bright">Personalizar Página</h3>
+        <p class="text-[11px] text-white/70">WhatsApp, logo, fotos e exportação</p>
+      </div>
+      <button type="button" onclick="toggleDrawer(false)" class="p-2 rounded-lg hover:bg-white/10 transition-colors cursor-pointer" aria-label="Fechar painel">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto drawer-scroll p-5 space-y-6 text-sm text-gray-800">
+      <!-- WhatsApp -->
+      <div class="space-y-3">
+        <label for="input-whatsapp" class="block text-xs font-bold uppercase tracking-wider text-petrol">WhatsApp Comercial (DDD 16)</label>
+        <input
+          id="input-whatsapp"
+          type="tel"
+          placeholder="(16) 99999-9999"
+          class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-sm focus:border-gold focus:ring-1 focus:ring-gold outline-none"
+          oninput="updateWhatsAppData()"
+        />
+        <label for="input-wa-message" class="block text-xs font-semibold text-gray-600">Mensagem automática</label>
+        <textarea
+          id="input-wa-message"
+          rows="3"
+          class="w-full px-3.5 py-2 rounded-lg border border-gray-300 text-xs focus:border-gold focus:ring-1 focus:ring-gold outline-none"
+          oninput="updateWhatsAppData()"
+        >Olá, Eucimar! Vi seu portfólio e gostaria de conversar sobre captação de recursos para a minha associação.</textarea>
+      </div>
+
+      <!-- Uploads de Logo e Fotos -->
+      <div class="space-y-3 pt-4 border-t border-gray-200">
+        <p class="text-xs font-bold uppercase tracking-wider text-petrol">Logo &amp; Fotos (FileReader / DataURL)</p>
+
+        <div class="p-3 rounded-lg bg-editorial-mint/60 border border-petrol/15 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-petrol-deep">Logo PNG (transparente)</p>
+            <p class="text-[10px] text-gray-500">Substitui o monograma eF</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <label for="upload-logo" class="px-2.5 py-1.5 rounded bg-petrol-deep text-white text-[11px] font-medium cursor-pointer">Upload</label>
+            <input id="upload-logo" type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
+            <button type="button" onclick="resetLogo()" class="text-[10px] text-gray-500 hover:text-red-600 cursor-pointer">Reset</button>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-lg bg-editorial-mint/60 border border-petrol/15 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-petrol-deep">Foto da Capa (Hero)</p>
+            <p class="text-[10px] text-gray-500">Retrato profissional</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <label for="upload-hero" class="px-2.5 py-1.5 rounded bg-petrol-deep text-white text-[11px] font-medium cursor-pointer">Upload</label>
+            <input id="upload-hero" type="file" accept="image/*" class="hidden" onchange="handleSinglePhotoUpload(event, 'hero')" />
+            <button type="button" onclick="resetSinglePhoto('hero')" class="text-[10px] text-gray-500 hover:text-red-600 cursor-pointer">Reset</button>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-lg bg-editorial-mint/60 border border-petrol/15 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-petrol-deep">Foto em Ação (Quem Sou)</p>
+            <p class="text-[10px] text-gray-500">Aula, evento ou reunião</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <label for="upload-action" class="px-2.5 py-1.5 rounded bg-petrol-deep text-white text-[11px] font-medium cursor-pointer">Upload</label>
+            <input id="upload-action" type="file" accept="image/*" class="hidden" onchange="handleSinglePhotoUpload(event, 'action')" />
+            <button type="button" onclick="resetSinglePhoto('action')" class="text-[10px] text-gray-500 hover:text-red-600 cursor-pointer">Reset</button>
+          </div>
+        </div>
+
+        <div id="drawer-project-uploads" class="space-y-2 pt-2"></div>
+      </div>
+
+      <!-- Ações Finais: Exportar e Modo Cliente -->
+      <div class="space-y-2.5 pt-4 border-t border-gray-200">
+        <div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-900 leading-relaxed">
+          <strong class="font-semibold">Dica para Google Sites:</strong> Ao incorporar este HTML no Google Sites, garanta que as imagens estejam acessíveis por URL pública (ex.: link direto do Google Drive) ou incorporadas em Base64 dentro do código para que não sumam após a publicação.
+        </div>
+
+        <button
+          type="button"
+          onclick="downloadUpdatedHTML()"
+          class="w-full py-3 px-4 rounded-xl btn-gold text-xs font-bold flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          Baixar HTML atualizado
+        </button>
+
+        <button
+          type="button"
+          onclick="hideCustomizerForClientPreview()"
+          class="w-full py-2.5 px-4 rounded-xl border border-gray-300 text-xs font-semibold text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
+        >
+          Ocultar botão (Visualizar como cliente)
+        </button>
+        <p class="text-[10px] text-gray-400 text-center">
+          Reative quando quiser pela tecla <strong>Esc</strong> ou no rodapé.
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==========================================
+       MODAL DE DETALHES DO PROJETO
+       ========================================== -->
+  <div id="project-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+    <div class="fixed inset-0 bg-black/60 backdrop-blur-xs" onclick="closeProjectModal()"></div>
+    <div class="relative z-10 w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-gold/40 overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="bg-petrol-deep text-white px-6 py-5 flex items-start justify-between gap-4 border-b border-gold/30">
+        <div>
+          <span id="modal-project-status" class="inline-block px-2.5 py-1 rounded-md bg-gold text-petrol-deep text-[11px] font-bold uppercase tracking-wide mb-2"></span>
+          <h3 id="modal-project-title" class="font-serif text-xl sm:text-2xl font-bold leading-snug"></h3>
+        </div>
+        <button type="button" onclick="closeProjectModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-white/80 hover:text-white cursor-pointer" aria-label="Fechar detalhes">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-5 text-sm text-editorial-slate">
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-gold-dark mb-1.5">Resumo do Projeto</h4>
+          <p id="modal-project-desc" class="leading-relaxed text-editorial-text"></p>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-gold-dark mb-1.5">Escopo &amp; Atuação Técnica</h4>
+          <p id="modal-project-scope" class="leading-relaxed"></p>
+        </div>
+        <div class="p-4 rounded-xl bg-editorial-mint border border-petrol/15">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-petrol-deep mb-1">Dica de Foto / Mídia Ideal</h4>
+          <p id="modal-project-tip" class="text-xs leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="px-6 py-4 bg-gray-50 border-t border-gray-200 flex items-center justify-end gap-3">
+        <button type="button" onclick="closeProjectModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-petrol-deep hover:bg-gray-200 cursor-pointer">
+          Fechar
+        </button>
+        <button type="button" onclick="closeProjectModal(); handleWhatsAppClick(event);" class="px-4 py-2 rounded-lg btn-gold text-xs font-bold cursor-pointer">
+          Estruturar um projeto assim
+        </button>
+      </div>
     </div>
   </div>
 
-  <section id="quem-sou">
-    <div class="sec-head">
-      <div class="tag">Credibilidade</div>
-      <h2>Quem Sou</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-photo">
-        <img src="./assets/quem-sou-acao.jpg" alt="Eucimar França em ação no Sebrae" />
-      </div>
-      <div class="about-card">
-        <p>Sou <strong>Eucimar França</strong>, bacharel em Direito, pós-graduada em Filosofia e graduanda em Letras (IFSP Campus Sertãozinho). Uno rigor jurídico, base pedagógica e visão de inovação para estruturar propostas competitivas.</p>
-        <p>Tenho experiência prática em gestão financeira e projetos educacionais na <strong>ONG STEM para Minas</strong>, <strong>PIBID</strong>, <strong>EJA/IFSP</strong>, <strong>Associação Movearte</strong> e atuação jurídica anterior.</p>
-        <div class="pills">
-          <span class="pill">Direito</span>
-          <span class="pill">Filosofia</span>
-          <span class="pill">Letras — IFSP</span>
-          <span class="pill">MROSC / Editais</span>
+  <!-- ==========================================
+       MODAL WHATSAPP NÃO CONFIGURADO
+       ========================================== -->
+  <div id="wa-config-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="wa-modal-title">
+    <div class="fixed inset-0 bg-black/55 backdrop-blur-xs" onclick="closeWaModal()"></div>
+    <div class="relative z-10 w-full max-w-md bg-white rounded-2xl shadow-2xl border border-gold/40 p-6">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="wa-modal-title" class="font-serif text-xl font-bold text-petrol-deep">Configure seu WhatsApp</h3>
+          <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+            Informe seu número comercial com DDD 16 no painel lateral para que este botão abra diretamente sua conversa.
+          </p>
         </div>
+        <button type="button" onclick="closeWaModal()" class="p-1 text-gray-400 hover:text-gray-700 cursor-pointer" aria-label="Fechar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
       </div>
-    </div>
-  </section>
 
-  <section id="portfolio">
-    <div class="sec-head">
-      <div class="tag">Portfólio &amp; Conquistas</div>
-      <h2>Projetos em Destaque</h2>
-    </div>
-    <div class="filters">
-      <button class="filter-btn active" data-filter="all">Todos</button>
-      <button class="filter-btn" data-filter="captacao">Captação &amp; Editais</button>
-      <button class="filter-btn" data-filter="inovacao">Inovação &amp; IC</button>
-      <button class="filter-btn" data-filter="educacao">Extensão &amp; Ensino</button>
-    </div>
-    <div class="projects-grid">
-      <article class="card" data-cat="captacao">
-        <img src="./assets/projeto-movearte.jpg" alt="Projeto Rumo à Universidade — Associação Movearte" />
-        <div class="card-body">
-          <span class="status">Submetido à WEG (R$ 30.000)</span>
-          <h3>Rumo à Universidade (Associação Movearte)</h3>
-          <p>Concepção técnica, cronograma, indicadores de impacto e planilha com três cotações locais para preparação educacional de jovens e adultos.</p>
-        </div>
-      </article>
-      <article class="card" data-cat="captacao">
-        <img src="./assets/projeto-computadores.jpg" alt="Infraestrutura Educacional — 5 Computadores" />
-        <div class="card-body">
-          <span class="status">Aprovado e Captado</span>
-          <h3>Infraestrutura Educacional (5 Computadores)</h3>
-          <p>Estruturação e adequação orçamentária aprovadas para ampliação de acesso digital e apoio pedagógico em associação local.</p>
-        </div>
-      </article>
-      <article class="card" data-cat="inovacao">
-        <img src="./assets/lingol-premio.jpg" alt="LingoL — Startup EdTech" />
-        <div class="card-body">
-          <span class="status">2º Lugar SP (Sebrae Start) + IC IFSP</span>
-          <h3>LingoL — Startup EdTech</h3>
-          <p>Plataforma gamificada voltada à aprendizagem de língua portuguesa, reconhecida no Sebrae Start e aprovada em Iniciação Científica no IFSP.</p>
-        </div>
-      </article>
-      <article class="card" data-cat="educacao">
-        <img src="./assets/projeto-ceu-artes.jpg" alt="Minicurso Redescobrindo o Mundo por Meio da Leitura e da Escrita" />
-        <div class="card-body">
-          <span class="status">Extensão IFSP / CEU das Artes (Jan/2027)</span>
-          <h3>Minicurso Redescobrindo o Mundo pela Leitura e Escrita</h3>
-          <p>Plano de ensino, articulação territorial no CEU das Artes em Sertãozinho e organização de inscrições com adequação à LGPD.</p>
-        </div>
-      </article>
-      <article class="card" data-cat="educacao">
-        <img src="./assets/projeto-pibid-eja.jpg" alt="Experiência em Sala e Extensão" />
-        <div class="card-body">
-          <span class="status">Concluído / Em andamento</span>
-          <h3>Experiência em Sala e Extensão (PIBID / EJA / PLA)</h3>
-          <p>Atuação em extensão comunitária, iniciação à docência e ensino de língua adicional com foco em inclusão e leitura crítica.</p>
-        </div>
-      </article>
-    </div>
-  </section>
+      <div class="mt-4 p-3 rounded-lg bg-editorial-mint/70 border border-petrol/15 text-xs text-petrol-deep italic" id="wa-preview-msg"></div>
 
-  <section id="servicos">
-    <div class="sec-head">
-      <div class="tag">Metodologia</div>
-      <h2>Como Funciona o Meu Trabalho</h2>
-    </div>
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="num">01</div>
-        <h3>Elaboração "Chave na Mão"</h3>
-        <p>Redação técnica, justificativa, cronograma, indicadores e submissão em editais públicos e privados.</p>
-      </div>
-      <div class="service-card">
-        <div class="num">02</div>
-        <h3>Orçamentos e MROSC</h3>
-        <p>Planilhas com 3 cotações válidas e adequação à Lei nº 13.019/2014 para evitar glosas.</p>
-      </div>
-      <div class="service-card">
-        <div class="num">03</div>
-        <h3>Mapeamento de Editais</h3>
-        <p>ProAC, Lei Rouanet, FIA, Fundo do Idoso, editais municipais de Sertãozinho e fundações privadas.</p>
-      </div>
-      <div class="service-card">
-        <div class="num">04</div>
-        <h3>Coordenação e Prestação de Contas</h3>
-        <p>Acompanhamento mensal, relatórios de impacto e organização documental para a banca.</p>
+      <div class="mt-5 flex flex-col gap-2.5">
+        <button
+          type="button"
+          onclick="closeWaModal(); openDrawerAndFocus('input-whatsapp');"
+          class="w-full py-3 rounded-xl btn-gold text-sm font-bold cursor-pointer"
+        >
+          Inserir meu número de WhatsApp (DDD 16)
+        </button>
+        <button
+          type="button"
+          onclick="copyReadyMessage(); closeWaModal();"
+          class="w-full py-2.5 rounded-xl border border-gray-300 text-xs font-semibold text-gray-700 hover:bg-gray-50 cursor-pointer"
+        >
+          Copiar mensagem pronta
+        </button>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section id="contato">
-    <div class="cta-box">
-      <h2>Vamos transformar a causa da sua associação em recursos reais?</h2>
-      <p>Agende uma conversa diagnóstica de 15 minutos para mapear editais aderentes e estruturar seu próximo projeto.</p>
-      <a class="btn-gold" id="cta-whatsapp" target="_blank" rel="noopener">Agendar Conversa Diagnóstica (WhatsApp)</a>
-      <div class="contact-meta">
-        <span>Sertãozinho/SP e região (online para todo o Brasil)</span>
-        <span>eucimarizabel@gmail.com</span>
-        <a href="https://www.linkedin.com/in/eucimar-fran%C3%A7a" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </div>
-  </section>
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-petrol-deep text-gold-bright text-xs font-semibold shadow-xl border border-gold/50 opacity-0 pointer-events-none transition-opacity duration-300">
+    Atualizado!
+  </div>
 
   <script>
-    // Configure o número comercial com DDD 16 (somente dígitos, ex: 5516999999999)
-    const WHATSAPP_PHONE = "5516000000000";
-    const WHATSAPP_MSG = encodeURIComponent("Olá, Eucimar! Vi seu portfólio e gostaria de conversar sobre captação de recursos para a minha associação.");
-    const waUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${WHATSAPP_MSG}`;
-    ["nav-whatsapp", "hero-whatsapp", "cta-whatsapp"].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.href = waUrl;
+    const DEFAULT_MESSAGE = 'Olá, Eucimar! Vi seu portfólio e gostaria de conversar sobre captação de recursos para a minha associação.';
+
+    const projectsData = [
+      {
+        id: 'rumo-universidade',
+        category: 'captacao',
+        categoryLabel: 'Captação & Editais',
+        title: 'Projeto Rumo à Universidade (Associação Movearte)',
+        status: 'Submetido à WEG (R$ 30.000)',
+        summary: 'Programa preparatório de redação (ENEM), linguagens e planejamento de carreira em Sertãozinho, com cronograma, indicadores e planilha com 3 cotações locais.',
+        scope: 'Redação técnica completa da proposta educacional, definição de metas e indicadores de impacto, cronograma físico-financeiro e pesquisa de 3 orçamentos válidos em Sertãozinho/SP para submissão ao portal de investimento social da WEG.',
+        tip: 'Foto da sede ou atividades da Movearte, print da capa da proposta ou foto planejando o projeto com a diretoria.',
+        image: './assets/projeto-movearte.jpg',
+      },
+      {
+        id: 'infra-computadores',
+        category: 'captacao',
+        categoryLabel: 'Captação & Editais',
+        title: 'Infraestrutura Educacional (5 Computadores)',
+        status: 'Aprovado e Captado',
+        summary: 'Elaboração técnica e adequação orçamentária junto à associação local, viabilizando a aquisição de 5 computadores para inclusão digital e apoio educacional.',
+        scope: 'Estruturação de justificativa técnica de impacto, adequação das rubricas de equipamento e captação efetiva de recursos para modernização do espaço de aprendizagem.',
+        tip: 'Foto dos computadores instalados ou da sala/beneficiários utilizando os equipamentos (respeitando autorizações de imagem).',
+        image: './assets/projeto-computadores.jpg',
+      },
+      {
+        id: 'lingol',
+        category: 'inovacao',
+        categoryLabel: 'Inovação & EdTech',
+        title: 'LingoL — Startup EdTech',
+        status: '2º Lugar SP (Sebrae Start) + IC IFSP',
+        summary: 'Plataforma gamificada de morfossintaxe da língua portuguesa voltada ao 6º ano (BNCC), premiada como 2ª melhor startup de SP e aprovada em Iniciação Científica no IFSP.',
+        scope: 'Concepção do produto educacional alinhado à BNCC, pitch de negócio, validação pedagógica, premiação estadual no Sebrae Start e desenvolvimento científico no IFSP – Campus Sertãozinho.',
+        tip: 'Foto do dia da premiação/certificado do Sebrae Start, print da tela/logo da LingoL e foto no IFSP.',
+        image: new URL('./assets/lingol-premio.jpg', document.baseURI).href,
+      },
+      {
+        id: 'minicurso-ceu',
+        category: 'extensao',
+        categoryLabel: 'Extensão & Sala',
+        title: 'Minicurso Redescobrindo o Mundo por Meio da Leitura e da Escrita',
+        status: 'Extensão IFSP / CEU das Artes (Jan/2027)',
+        summary: 'Desenvolvimento do plano de ensino, articulação territorial com o CEU das Artes (Sertãozinho/SP) e gestão de inscrições com adequação à LGPD.',
+        scope: 'Planejamento pedagógico de oficinas de leitura e escrita criativa, articulação institucional entre IFSP e CEU das Artes e organização de formulários em conformidade com a LGPD.',
+        tip: 'A arte de divulgação criada para o minicurso ou foto do espaço físico do CEU das Artes / atividades do projeto.',
+        image: './assets/projeto-ceu-artes.jpg',
+      },
+      {
+        id: 'pibid-eja-pla',
+        category: 'extensao',
+        categoryLabel: 'Extensão & Sala',
+        title: 'Experiência em Sala e Extensão (PIBID / EJA / PLA)',
+        status: 'Concluído / Em andamento',
+        summary: 'Atuação direta em sala na rede estadual (E.E. Ferrucio Chiaratti), mapeamento territorial na EJA e ensino de Português como Língua Adicional/de Acolhimento no IFSP.',
+        scope: 'Regência e apoio didático em língua portuguesa, busca ativa e mapeamento comunitário em bairros estratégicos de Sertãozinho e mediação intercultural para turmas internacionais.',
+        tip: '1 ou 2 fotos de apresentações acadêmicas (ex: colóquio do IFSP) ou aulas/oficinas realizadas.',
+        image: './assets/projeto-pibid-eja.jpg',
+      }
+    ];
+
+    let state = {
+      whatsappRaw: '',
+      whatsappMsg: DEFAULT_MESSAGE,
+      activeFilter: 'todos',
+      customizerHidden: false
+    };
+
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const filtered = state.activeFilter === 'todos'
+        ? projectsData
+        : projectsData.filter(p => p.category === state.activeFilter);
+
+      grid.innerHTML = filtered.map(project => `
+        <article class="reveal visible bg-white text-editorial-text rounded-2xl overflow-hidden border border-gold/35 shadow-lg flex flex-col group">
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-petrol-deep to-petrol">
+            ${project.image
+              ? `<img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />`
+              : `
+                <div class="w-full h-full grid-pattern flex flex-col items-center justify-center p-5 text-center text-white/90">
+                  <svg class="w-8 h-8 text-gold-bright mb-2" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                  </svg>
+                  <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-bright">${project.categoryLabel}</span>
+                  <span class="text-[11px] text-white/70 mt-1">Espaço para foto do projeto</span>
+                </div>
+              `
+            }
+            ${!state.customizerHidden ? `
+              <button
+                type="button"
+                onclick="openDrawerAndFocus('upload-proj-${project.id}')"
+                class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-petrol-deep/90 text-gold-bright text-[10px] font-semibold border border-gold/50 backdrop-blur hover:bg-petrol cursor-pointer"
+              >
+                ${project.image ? 'Trocar foto' : '+ Foto'}
+              </button>
+            ` : ''}
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="mb-3">
+              <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wide bg-editorial-mint text-petrol-deep border border-gold/45">
+                ${project.status}
+              </span>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-petrol-deep leading-snug">
+              ${project.title}
+            </h3>
+            <p class="mt-2.5 text-sm text-editorial-slate leading-relaxed flex-1">
+              ${project.summary}
+            </p>
+            <div class="mt-5 pt-4 border-t border-gray-100">
+              <button
+                type="button"
+                onclick="openProjectModal('${project.id}')"
+                class="inline-flex items-center gap-1.5 text-xs font-bold text-petrol-deep hover:text-gold-dark transition-colors cursor-pointer"
+              >
+                Ver detalhes do caso
+                <svg class="w-4 h-4 text-gold-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderDrawerProjectUploads() {
+      const container = document.getElementById('drawer-project-uploads');
+      container.innerHTML = `<p class="text-[10px] font-bold uppercase tracking-wider text-gray-400 pt-1">Fotos dos 5 Projetos</p>` +
+        projectsData.map((p, idx) => `
+          <div class="p-2.5 rounded-lg bg-gray-50 border border-gray-200 flex items-center justify-between gap-2">
+            <p class="text-[11px] font-medium text-gray-700 truncate">${idx + 1}. ${p.title}</p>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <label for="upload-proj-${p.id}" class="px-2 py-1 rounded bg-petrol-deep text-white text-[10px] font-medium cursor-pointer">Upload</label>
+              <input id="upload-proj-${p.id}" type="file" accept="image/*" class="hidden" onchange="handleProjectPhotoUpload(event, '${p.id}')" />
+              <button type="button" onclick="resetProjectPhoto('${p.id}')" class="text-[10px] text-gray-400 hover:text-red-600 cursor-pointer">Reset</button>
+            </div>
+          </div>
+        `).join('');
+    }
+
+    // Filtros
+    document.querySelectorAll('.filter-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-tab').forEach(b => {
+          b.className = 'filter-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white/10 text-white border border-gold/30 hover:border-gold';
+        });
+        btn.className = 'filter-tab active px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer bg-gold text-petrol-deep';
+        renderProjects();
+      });
     });
 
-    const buttons = document.querySelectorAll(".filter-btn");
-    const cards = document.querySelectorAll(".card");
-    buttons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        buttons.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const filter = btn.dataset.filter;
-        cards.forEach(card => {
-          card.style.display = (filter === "all" || card.dataset.cat === filter) ? "flex" : "none";
-        });
+    // WhatsApp
+    function getCleanDigits(val) {
+      return (val || '').replace(/\D/g, '');
+    }
+
+    function updateWhatsAppData() {
+      const input = document.getElementById('input-whatsapp');
+      const msgInput = document.getElementById('input-wa-message');
+      state.whatsappRaw = input.value.trim();
+      state.whatsappMsg = msgInput.value.trim() || DEFAULT_MESSAGE;
+      const display = document.getElementById('display-whatsapp');
+      display.textContent = getCleanDigits(state.whatsappRaw).length >= 10 ? state.whatsappRaw : '(16) configurar no painel';
+    }
+
+    function handleWhatsAppClick(event) {
+      if (event) event.preventDefault();
+      const digits = getCleanDigits(state.whatsappRaw);
+      if (digits.length >= 10 && digits.length <= 13) {
+        const fullNumber = digits.startsWith('55') ? digits : '55' + digits;
+        window.open(`https://wa.me/${fullNumber}?text=${encodeURIComponent(state.whatsappMsg)}`, '_blank', 'noopener,noreferrer');
+      } else {
+        document.getElementById('wa-preview-msg').textContent = `"${state.whatsappMsg}"`;
+        document.getElementById('wa-config-modal').classList.remove('hidden');
+      }
+    }
+
+    function closeWaModal() {
+      document.getElementById('wa-config-modal').classList.add('hidden');
+    }
+
+    function copyReadyMessage() {
+      const textarea = document.createElement('textarea');
+      textarea.value = state.whatsappMsg;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Mensagem pronta copiada!');
+      } catch (e) {
+        showToast('Não foi possível copiar automaticamente');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Uploads (FileReader / DataURL)
+    function handleLogoUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = document.querySelector('#header-logo-container .logo-custom');
+        const svg = document.querySelector('#header-logo-container .logo-svg');
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        svg.classList.add('hidden');
+        showToast('Logo PNG atualizada!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetLogo() {
+      const img = document.querySelector('#header-logo-container .logo-custom');
+      const svg = document.querySelector('#header-logo-container .logo-svg');
+      img.src = '';
+      img.classList.add('hidden');
+      svg.classList.remove('hidden');
+      showToast('Monograma eF restaurado');
+    }
+
+    function handleSinglePhotoUpload(event, target) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = document.getElementById(`img-${target}`);
+        const placeholder = document.getElementById(`placeholder-${target}`);
+        const swapBtn = document.getElementById(`swap-${target}-btn`);
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        if (!state.customizerHidden && swapBtn) swapBtn.classList.remove('hidden');
+        showToast('Foto atualizada!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetSinglePhoto(target) {
+      const img = document.getElementById(`img-${target}`);
+      const placeholder = document.getElementById(`placeholder-${target}`);
+      const swapBtn = document.getElementById(`swap-${target}-btn`);
+      img.src = '';
+      img.classList.add('hidden');
+      placeholder.classList.remove('hidden');
+      if (swapBtn) swapBtn.classList.add('hidden');
+      showToast('Placeholder restaurado');
+    }
+
+    function handleProjectPhotoUpload(event, projectId) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const project = projectsData.find(p => p.id === projectId);
+        if (project) {
+          project.image = e.target.result;
+          renderProjects();
+          showToast('Foto do projeto atualizada!');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetProjectPhoto(projectId) {
+      const project = projectsData.find(p => p.id === projectId);
+      if (project) {
+        project.image = null;
+        renderProjects();
+        showToast('Foto do projeto restaurada');
+      }
+    }
+
+    // Baixar HTML atualizado
+    function downloadUpdatedHTML() {
+      const wasDrawerOpen = !document.getElementById('customizer-drawer').classList.contains('-translate-x-full');
+      toggleDrawer(false);
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'portfolio-eucimar-franca.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      if (wasDrawerOpen) toggleDrawer(true);
+      showToast('Arquivo HTML baixado!');
+    }
+
+    // Gaveta
+    function toggleDrawer(open) {
+      const drawer = document.getElementById('customizer-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('-translate-x-full');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('-translate-x-full');
+      }
+    }
+
+    function openDrawerAndFocus(elementId) {
+      toggleDrawer(true);
+      setTimeout(() => {
+        const el = document.getElementById(elementId);
+        if (el) el.focus();
+      }, 320);
+    }
+
+    function hideCustomizerForClientPreview() {
+      state.customizerHidden = true;
+      toggleDrawer(false);
+      document.getElementById('customizer-fab').classList.add('hidden');
+      document.getElementById('footer-edit-hint').classList.remove('hidden');
+      document.querySelectorAll('.edit-only-trigger').forEach(el => el.classList.add('hidden'));
+      renderProjects();
+      showToast('Modo cliente ativado (Esc para editar)');
+    }
+
+    function restoreCustomizerButton() {
+      state.customizerHidden = false;
+      document.getElementById('customizer-fab').classList.remove('hidden');
+      document.getElementById('footer-edit-hint').classList.add('hidden');
+      document.querySelectorAll('.edit-only-trigger').forEach(el => {
+        if (el.id === 'swap-hero-btn' && document.getElementById('img-hero').classList.contains('hidden')) return;
+        if (el.id === 'swap-action-btn' && document.getElementById('img-action').classList.contains('hidden')) return;
+        el.classList.remove('hidden');
       });
+      renderProjects();
+      showToast('Modo de edição reativado');
+    }
+
+    // Modal de Projeto
+    function openProjectModal(projectId) {
+      const project = projectsData.find(p => p.id === projectId);
+      if (!project) return;
+      document.getElementById('modal-project-status').textContent = project.status;
+      document.getElementById('modal-project-title').textContent = project.title;
+      document.getElementById('modal-project-desc').textContent = project.summary;
+      document.getElementById('modal-project-scope').textContent = project.scope;
+      document.getElementById('modal-project-tip').textContent = project.tip;
+      document.getElementById('project-modal').classList.remove('hidden');
+    }
+
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.add('hidden');
+    }
+
+    // Toast
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 2600);
+    }
+
+    // Menu mobile
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-menu-open');
+    const iconClose = document.getElementById('icon-menu-close');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      iconOpen.classList.toggle('hidden', isHidden);
+      iconClose.classList.toggle('hidden', !isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => link.addEventListener('click', closeMobileMenu));
+
+    // Header scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('site-header').classList.toggle('header-scrolled', window.scrollY > 24);
+    });
+
+    // Atalho Esc
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!document.getElementById('project-modal').classList.contains('hidden')) closeProjectModal();
+        else if (!document.getElementById('wa-config-modal').classList.contains('hidden')) closeWaModal();
+        else if (!document.getElementById('customizer-drawer').classList.contains('-translate-x-full')) toggleDrawer(false);
+        else if (state.customizerHidden) restoreCustomizerButton();
+      }
+    });
+
+    // IntersectionObserver
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProjects();
+      renderDrawerProjectUploads();
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     });
   </script>
 </body>

@@ -8,14 +8,14 @@ Landing page de portfólio profissional voltada para captação de recursos, ela
 - **Fundo:** Off-White Editorial (`#F8F9FA`)
 
 ## Estrutura de Arquivos
-- `index.html` — Landing page completa (6 seções, filtros de projetos, modal de detalhes e WhatsApp direto).
+- `index.html` — Landing page executiva responsiva, com filtros de projetos, modal de detalhes, personalização e WhatsApp.
 - `vercel.json` — Configuração de cache para ativos e URLs limpas no Vercel.
-- `assets/` — Pasta com as imagens da landing page (substitua os arquivos de exemplo pelas fotos finais em alta resolução mantendo os mesmos nomes).
+- `assets/` — Fotos da capa e em ação, além das imagens dos projetos usadas na página.
 
 ## Como publicar no GitHub + Vercel
 1. Envie o repositório completo para o GitHub.
 2. No Vercel, clique em **Add New → Project** e importe o repositório.
 3. Em **Root Directory**, selecione `portfolio-eucimar-franca` — a pasta que contém `index.html`, `vercel.json` e `assets/`.
-4. Use o preset **Other**, sem comando de build e sem diretório de saída, e clique em **Deploy**.
+4. Use o preset **Other**, sem comando de build e sem diretório de saída, e clique em **Deploy**. O HTML e as imagens são servidos como arquivos estáticos; não é necessário comando de build.
 
 O `index.html` na raiz do repositório também redireciona para esta pasta caso o projeto seja publicado sem configurar o **Root Directory**. A configuração recomendada acima publica o portfólio diretamente na raiz do domínio.
