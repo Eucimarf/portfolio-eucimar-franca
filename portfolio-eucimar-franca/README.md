@@ -13,5 +13,9 @@ Landing page de portfólio profissional voltada para captação de recursos, ela
 - `assets/` — Pasta com as imagens da landing page (substitua os arquivos de exemplo pelas fotos finais em alta resolução mantendo os mesmos nomes).
 
 ## Como publicar no GitHub + Vercel
-1. Envie esta pasta para um repositório no GitHub.
-2. No Vercel, clique em **Add New → Project**, importe o repositório e clique em **Deploy**.
+1. Envie o repositório completo para o GitHub.
+2. No Vercel, clique em **Add New → Project** e importe o repositório.
+3. Em **Root Directory**, selecione `portfolio-eucimar-franca` — a pasta que contém `index.html`, `vercel.json` e `assets/`.
+4. Use o preset **Other**, sem comando de build e sem diretório de saída, e clique em **Deploy**.
+
+O `index.html` na raiz do repositório também redireciona para esta pasta caso o projeto seja publicado sem configurar o **Root Directory**. A configuração recomendada acima publica o portfólio diretamente na raiz do domínio.
